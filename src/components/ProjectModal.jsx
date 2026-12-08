@@ -213,7 +213,7 @@ export default function ProjectModal({ project, source, opener, onClose }) {
         <div className="project-modal__content">
           <span className="project-card__category">{project.category}</span>
           <h3 id={`project-modal-title-${project.id}`} className="project-modal__title">
-            {project.title}
+            <span className="text-gradient">{project.title}</span>
           </h3>
           <p className="project-modal__desc">{project.description}</p>
           {project.features && (

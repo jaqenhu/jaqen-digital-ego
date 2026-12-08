@@ -42,7 +42,7 @@ function ProjectCard({ project, onOpen }) {
       </button>
 
       <div className="project-card__body">
-        <h3 className="project-card__title">{project.title}</h3>
+        <h3 className="project-card__title"><span className="text-gradient">{project.title}</span></h3>
         <p className="project-card__category">{project.category}</p>
         <p className="project-card__summary">{project.description}</p>
         <p className="project-card__outcome">
@@ -85,7 +85,7 @@ export default function Projects() {
       <div className="container">
         <div className="section__head reveal" ref={ref}>
           <span className="section__index">02</span>
-          <h2 className="section__title">Selected Work</h2>
+          <h2 className="section__title"><span className="text-gradient">Selected Work</span></h2>
         </div>
 
         <div className="projects__list">

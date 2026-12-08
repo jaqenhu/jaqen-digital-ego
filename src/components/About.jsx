@@ -9,7 +9,7 @@ export default function About() {
       <div className="container reveal" ref={ref}>
         <div className="section__head">
           <span className="section__index">01</span>
-          <h2 className="section__title">About</h2>
+          <h2 className="section__title"><span className="text-gradient">About</span></h2>
           <span className="section__en">WHO&nbsp;I&nbsp;AM</span>
         </div>
 
@@ -31,7 +31,7 @@ export default function About() {
 
           <div className="about__body">
             <h3 className="about__lead">
-              <span className="about__highlight">Hi, I'm {profile.name}.</span>
+              <span className="about__highlight text-gradient">Hi, I'm {profile.name}.</span>
             </h3>
             <p className="about__para">
               I’m an AI application engineer focused on agents, retrieval systems,
@@ -72,7 +72,7 @@ export default function About() {
             <div className="about__stats">
               {stats.map((item) => (
                 <div key={item.label} className="about__stat">
-                  <span className="about__stat-value">{item.value}</span>
+                  <span className="about__stat-value"><span className="text-gradient">{item.value}</span></span>
                   <span className="about__stat-label">{item.label}</span>
                 </div>
               ))}

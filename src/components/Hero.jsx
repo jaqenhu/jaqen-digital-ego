@@ -15,14 +15,14 @@ export default function Hero() {
       <div className="hero__content container">
         <div className="hero__text">
           <h1 className="hero__title"><span className="text-gradient">{profile.name}</span></h1>
-          <p className="hero__role-line">{profile.role}</p>
+          <p className="hero__role-line"><span className="text-gradient">{profile.role}</span></p>
           <p className="hero__subtitle">
             I build AI agents, retrieval systems, and workflow automation for
             enterprise teams, from integration and evaluation to deployment.
           </p>
           <div className="hero__actions">
             <a href="#projects" className="btn btn--solid">View Work</a>
-            <a href="#contact" className="btn btn--outline">Get in Touch</a>
+            <a href="#contact" className="btn btn--outline"><span className="text-gradient">Get in Touch</span></a>
           </div>
         </div>
 

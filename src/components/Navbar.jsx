@@ -47,7 +47,9 @@ export default function Navbar() {
     >
       <div className="navbar__inner container">
         <a href="#home" className="navbar__logo" aria-label="Jaqen Hu, home" onClick={followLink}>
-          JAQEN<span className="navbar__logo-dot">.</span>HU
+          <span className="text-gradient">
+            JAQEN<span className="navbar__logo-dot">.</span>HU
+          </span>
         </a>
         <button
           ref={menuButton}

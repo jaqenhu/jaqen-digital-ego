@@ -80,7 +80,7 @@ export default function Skills() {
       <div className="container">
         <div className="section__head reveal" ref={headRef}>
           <span className="section__index">03</span>
-          <h2 className="section__title">Skills</h2>
+          <h2 className="section__title"><span className="text-gradient">Skills</span></h2>
           <span className="section__en">TECH&nbsp;STACK</span>
         </div>
 
@@ -155,10 +155,12 @@ export default function Skills() {
               >
                 <div className="skill-row__meta">
                   <h3 className="skill-row__name">
-                    {skill.name}
+                    <span className="text-gradient">{skill.name}</span>
                   </h3>
                   <span className="skill-row__value">
-                    {skill.value === null ? '—' : `${skill.value}%`}
+                    <span className="text-gradient">
+                      {skill.value === null ? '—' : `${skill.value}%`}
+                    </span>
                   </span>
                 </div>
                 <div
