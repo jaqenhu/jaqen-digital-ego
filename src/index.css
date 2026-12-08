@@ -121,15 +121,26 @@ ul {
   color: var(--text);
 }
 
-/* 将渐变独立在文字层，保留父元素的布局和入场动画。 */
+/* 首屏姓名的渐变独立于标题布局。 */
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
   .text-gradient {
     background-image: var(--text-gradient);
     background-size: 160% 100%;
+    background-position: 0% 50%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .hero__title .text-gradient:hover {
+      animation: hero-name-gradient 2.4s ease-in-out infinite alternate;
+    }
+  }
+}
+
+@keyframes hero-name-gradient {
+  to { background-position: 100% 50%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
