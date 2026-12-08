@@ -2,7 +2,7 @@ export const profile = {
   name: 'Jaqen Hu',
   alias: 'Chaojie Hu',
   handle: '@jaqenhu',
-  role: 'AI Engineer / Unity VR Designer',
+  role: 'AI Application Engineer',
   tagline: 'integrating and shipping frontier technology',
   location: 'Hangzhou, China',
   email: 'jaqenhu@foxmail.com',
@@ -28,6 +28,7 @@ export const projects = [
     index: '01',
     title: 'Enterprise AI Agent & Workflow Automation',
     category: 'AI Agent / Workflow',
+    outcome: { value: '92%', label: 'workflow success across 200 test runs' },
     description:
       'A privately deployed AI platform that automates customer inquiries, ticket summarization, document processing, and reporting through agents and API integrations.',
     features:
@@ -42,6 +43,7 @@ export const projects = [
     index: '02',
     title: 'Enterprise RAG Knowledge Base',
     category: 'RAG / Knowledge Base',
+    outcome: { value: '84%', label: 'Top-3 retrieval accuracy on a 100-question test set' },
     description:
       'A RAGFlow-based system that transforms enterprise documents into searchable, source-linked answers.',
     features:
@@ -56,6 +58,7 @@ export const projects = [
     index: '03',
     title: 'NPP Digital Twin & VR Training System',
     category: 'Digital Twin / VR Training',
+    outcome: { value: '40%', label: 'reduction in training costs' },
     description:
       'A full-scale digital twin of key nuclear power plant areas for safe, repeatable VR training.',
     features:

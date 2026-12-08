@@ -18,6 +18,7 @@ export default function ProjectModal({ project, source, opener, onClose }) {
     const content = overlay.querySelector('.project-modal__content')
     const sourceLayer = source?.querySelector('.project-card__image-motion')
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const narrow = window.matchMedia('(max-width: 860px)')
     const appRoot = document.getElementById('root')
     const previous = {
       overflow: document.body.style.overflow,
@@ -35,7 +36,8 @@ export default function ProjectModal({ project, source, opener, onClose }) {
     let phase = 'opening'
     let ghost = null
     let exit = null
-    const canShareImage = !preference.matches && sourceImage?.complete && sourceImage.naturalWidth > 0
+    const canShareImage = !preference.matches && !narrow.matches
+      && sourceImage?.complete && sourceImage.naturalWidth > 0
     const sourceFilter = sourceImage ? getComputedStyle(sourceImage).filter : 'none'
     const destinationFilter = getComputedStyle(image).filter
 
@@ -62,18 +64,16 @@ export default function ProjectModal({ project, source, opener, onClose }) {
       if (ghost) gsap.set(ghost, { autoAlpha: 0 })
     })
     overlay.dataset.state = phase
-    const enter = gsap.timeline({ onComplete: settleOpen }).timeScale(0.5)
-      .from(backdrop, { opacity: 0, duration: preference.matches ? 0.12 : 0.3 }, 0)
-      .from(dialog, { opacity: 0, duration: preference.matches ? 0.12 : 0.3 }, 0)
+    const enter = gsap.timeline({ onComplete: settleOpen })
+      .from(backdrop, { opacity: 0, duration: preference.matches ? 0.1 : 0.24 }, 0)
+      .from(dialog, { opacity: 0, duration: preference.matches ? 0.1 : 0.24 }, 0)
 
     if (ghost) {
       enter.add(Flip.fit(ghost, image, {
-        duration: 0.62, ease: 'power3.inOut', paused: true,
+        duration: 0.35, ease: 'power3.inOut', paused: true,
       }).play(), 0)
-        .to(ghost.firstElementChild, { filter: destinationFilter, duration: 0.55 }, 0)
-        .from(content, { autoAlpha: 0, y: 12, duration: 0.35, ease: 'power3.out' }, 0.25)
-    } else if (!preference.matches) {
-      enter.from(content, { autoAlpha: 0, y: 10, duration: 0.3 }, 0.08)
+        .to(ghost.firstElementChild, { filter: destinationFilter, duration: 0.3 }, 0)
+        .from(content, { opacity: 0, duration: 0.22, ease: 'power3.out' }, 0.08)
     }
 
     const finishClose = () => {
@@ -88,7 +88,7 @@ export default function ProjectModal({ project, source, opener, onClose }) {
       enter.kill()
 
       const sourceRect = source?.getBoundingClientRect()
-      const canReturn = ghost && !preference.matches && source?.isConnected
+      const canReturn = ghost && !preference.matches && !narrow.matches && source?.isConnected
         && sourceRect.width > 0 && sourceRect.bottom > 0 && sourceRect.top < window.innerHeight
 
       if (canReturn) {
@@ -103,13 +103,13 @@ export default function ProjectModal({ project, source, opener, onClose }) {
 
       exit = gsap.timeline({ onComplete: finishClose })
         .to(content, { opacity: 0, duration: preference.matches ? 0.1 : 0.16 }, 0)
-        .to(dialog, { opacity: 0, duration: preference.matches ? 0.12 : 0.25 }, 0.04)
-        .to(backdrop, { opacity: 0, duration: preference.matches ? 0.12 : 0.3 }, 0.04)
+        .to(dialog, { opacity: 0, duration: preference.matches ? 0.1 : 0.2 }, 0)
+        .to(backdrop, { opacity: 0, duration: preference.matches ? 0.1 : 0.24 }, 0)
       if (canReturn) {
         exit.add(Flip.fit(ghost, source, {
-          duration: 0.42, ease: 'power3.inOut', paused: true,
+          duration: 0.3, ease: 'power3.inOut', paused: true,
         }).play(), 0)
-          .to(ghost.firstElementChild, { filter: sourceFilter, duration: 0.35 }, 0)
+          .to(ghost.firstElementChild, { filter: sourceFilter, duration: 0.24 }, 0)
       }
     })
     requestCloseRef.current = requestClose
@@ -188,15 +188,19 @@ export default function ProjectModal({ project, source, opener, onClose }) {
         aria-labelledby={`project-modal-title-${project.id}`}
         tabIndex={-1}
       >
-        <button
-          ref={closeButtonRef}
-          className="project-modal__close"
-          type="button"
-          onClick={() => requestCloseRef.current()}
-          aria-label="Close project details"
-        >
-          <span aria-hidden="true">×</span>
-        </button>
+        <header className="project-modal__toolbar">
+          <button
+            ref={closeButtonRef}
+            className="project-modal__close"
+            type="button"
+            onClick={() => requestCloseRef.current()}
+            aria-label="Close project details"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="m4 4 10 10M14 4 4 14" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </button>
+        </header>
         <div className="project-modal__media">
           <img
             ref={imageRef}
@@ -209,7 +213,7 @@ export default function ProjectModal({ project, source, opener, onClose }) {
         <div className="project-modal__content">
           <span className="project-card__category">{project.category}</span>
           <h3 id={`project-modal-title-${project.id}`} className="project-modal__title">
-            <span className="text-gradient">{project.title}</span>
+            {project.title}
           </h3>
           <p className="project-modal__desc">{project.description}</p>
           {project.features && (

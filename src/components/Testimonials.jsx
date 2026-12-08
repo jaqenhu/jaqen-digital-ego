@@ -36,7 +36,7 @@ export default function Testimonials() {
         <div className="section__head testimonials__head">
           <span className="section__index">04</span>
           <h2 id="testimonials-title" className="section__title">
-            <span className="text-gradient">Testimonials</span>
+            Testimonials
           </h2>
           <span className="section__en">WORKING TOGETHER</span>
         </div>
