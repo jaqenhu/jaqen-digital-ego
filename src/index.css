@@ -521,6 +521,61 @@ ul {
   letter-spacing: -0.015em;
 }
 
+.hero__role-measure,
+.hero__role-typing {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__role-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__role-static {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .hero__role-measure,
+  .hero__role-typing {
+    display: block;
+    grid-area: 1 / 1;
+  }
+
+  /* 预留最长角色文案的行高，避免轮换时推动下方按钮。 */
+  .hero__role-measure {
+    visibility: hidden;
+  }
+
+  .hero__role-typing .text-gradient {
+    display: inline;
+  }
+
+  .hero__role-typing::after,
+  .hero__role-measure::after {
+    content: '';
+    display: inline-block;
+    width: 2px;
+    height: 0.9em;
+    margin-inline-start: 0.12em;
+    vertical-align: -0.06em;
+    background: currentColor;
+  }
+
+  .hero__role-typing::after {
+    animation: hero-caret-blink 0.9s step-end infinite;
+  }
+}
+
+@keyframes hero-caret-blink {
+  50% { opacity: 0; }
+}
+
 .hero__actions {
   display: flex;
   gap: 20px;
@@ -2226,6 +2281,6 @@ ul {
   }
 
   .hero__actions .btn {
-    padding-inline: 24px;
+    padding-inline: clamp(15px, 5vw, 24px);
   }
 }
