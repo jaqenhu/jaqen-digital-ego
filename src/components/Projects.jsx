@@ -27,7 +27,7 @@ function ProjectCard({ project, onOpen }) {
   }
 
   return (
-    <article className="project-card" ref={ref}>
+    <article className="project-card" id={`project-${project.id}`} tabIndex={-1} ref={ref}>
       <button
         className="project-card__media"
         type="button"

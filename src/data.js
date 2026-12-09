@@ -70,46 +70,64 @@ export const projects = [
   },
 ]
 
-export const skills = [
+export const skillGroups = [
   {
-    name: 'Python & API Development',
-    value: 90,
-    description: 'Python, FastAPI, API development, and business logic implementation.',
+    name: 'AI Applications',
+    projectIds: ['ai-workflow', 'rag-knowledge-base'],
+    skills: [
+      {
+        name: 'AI Agent Development',
+        description: 'Agent development, tool integration, and task execution with FastGPT and LangChain.',
+      },
+      {
+        name: 'RAG & Knowledge Retrieval',
+        description: 'Document parsing, chunking, embeddings, semantic retrieval, reranking, and source citations with RAGFlow.',
+      },
+      {
+        name: 'Workflow Automation',
+        description: 'n8n workflows, API triggers, human approval, and multi-step business process orchestration.',
+      },
+      {
+        name: 'LLM Integration & Prompt Engineering',
+        description: 'Model API integration, prompt design, and connecting models with business applications.',
+      },
+    ],
   },
   {
-    name: 'AI Agent Development',
-    value: 95,
-    description: 'Agent development, tool integration, and task execution with FastGPT and LangChain.',
+    name: 'System Integration & Delivery',
+    projectIds: ['ai-workflow'],
+    skills: [
+      {
+        name: 'Python & API Development',
+        description: 'Python, FastAPI, API development, and business logic implementation.',
+      },
+      {
+        name: 'Evaluation & Reliability',
+        description: 'Test-set evaluation, retrieval and answer quality assessment, failure analysis, automated retries, and execution logs.',
+      },
+      {
+        name: 'Deployment & System Integration',
+        description: 'Docker-based private deployment and integration of models, tools, data, and business systems.',
+      },
+      {
+        name: 'Solution Discovery & Delivery',
+        description: 'Requirements discovery, technical scoping, solution design, and user handoff.',
+      },
+    ],
   },
   {
-    name: 'RAG & Knowledge Retrieval',
-    value: 95,
-    description: 'Document parsing, chunking, embeddings, semantic retrieval, reranking, and source citations.',
-  },
-  {
-    name: 'Workflow Automation',
-    value: 95,
-    description: 'n8n workflows, API triggers, human approval, and multi-step business process orchestration.',
-  },
-  {
-    name: 'LLM Integration & Prompt Engineering',
-    value: 95,
-    description: 'Model API integration, prompt design, and connecting models with business applications.',
-  },
-  {
-    name: 'Evaluation & Reliability',
-    value: 90,
-    description: 'Test-set evaluation, retrieval and answer quality assessment, failure analysis, automated retries, and execution logs.',
-  },
-  {
-    name: 'Deployment & System Integration',
-    value: 85,
-    description: 'Docker-based private deployment and integration of models, tools, data, and business systems.',
-  },
-  {
-    name: 'Solution Discovery & Delivery',
-    value: 85,
-    description: 'Requirements discovery, technical scoping, solution design, and user handoff.',
+    name: 'Digital Twins & VR',
+    projectIds: ['vr'],
+    skills: [
+      {
+        name: 'Digital Twin Development',
+        description: 'Full-scale plant environments using Unreal Engine 5 and BIM.',
+      },
+      {
+        name: 'Interactive VR Training',
+        description: 'Equipment interaction and guided training scenarios using Unreal Engine 5 and OpenXR.',
+      },
+    ],
   },
 ]
 
