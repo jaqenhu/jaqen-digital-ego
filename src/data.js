@@ -79,42 +79,42 @@ export const skillGroups = [
     projectIds: ['ai-workflow', 'rag-knowledge-base'],
     skills: [
       {
-        name: 'AI Agent Development',
-        description: 'Agent development, tool integration, and task execution with FastGPT and LangChain.',
+        name: 'AI agents',
+        description: 'Tool integration and task execution with FastGPT and LangChain.',
       },
       {
-        name: 'RAG & Knowledge Retrieval',
-        description: 'Document parsing, chunking, embeddings, semantic retrieval, reranking, and source citations with RAGFlow.',
+        name: 'RAG & retrieval',
+        description: 'Document parsing, embeddings, semantic retrieval, reranking, and citations with RAGFlow.',
       },
       {
-        name: 'Workflow Automation',
-        description: 'n8n workflows, API triggers, human approval, and multi-step business process orchestration.',
+        name: 'Workflow automation',
+        description: 'API triggers, human approvals, and multi-step workflows with n8n.',
       },
       {
-        name: 'LLM Integration & Prompt Engineering',
-        description: 'Model API integration, prompt design, and connecting models with business applications.',
+        name: 'LLM integration',
+        description: 'Model APIs and prompt design for business applications.',
       },
     ],
   },
   {
-    name: 'System Integration & Delivery',
+    name: 'System Delivery',
     projectIds: ['ai-workflow'],
     skills: [
       {
-        name: 'Python & API Development',
-        description: 'Python, FastAPI, API development, and business logic implementation.',
+        name: 'Python & APIs',
+        description: 'Business logic and API development with Python and FastAPI.',
       },
       {
-        name: 'Evaluation & Reliability',
-        description: 'Test-set evaluation, retrieval and answer quality assessment, failure analysis, automated retries, and execution logs.',
+        name: 'Evaluation & reliability',
+        description: 'Test-set evaluation, failure analysis, retries, and execution logs.',
       },
       {
-        name: 'Deployment & System Integration',
-        description: 'Docker-based private deployment and integration of models, tools, data, and business systems.',
+        name: 'Private deployment',
+        description: 'Docker-based deployment and integration with business systems.',
       },
       {
-        name: 'Solution Discovery & Delivery',
-        description: 'Requirements discovery, technical scoping, solution design, and user handoff.',
+        name: 'Solution discovery',
+        description: 'Requirements, technical scope, solution design, and user handoff.',
       },
     ],
   },
@@ -123,12 +123,12 @@ export const skillGroups = [
     projectIds: ['vr'],
     skills: [
       {
-        name: 'Digital Twin Development',
-        description: 'Full-scale plant environments using Unreal Engine 5 and BIM.',
+        name: 'Digital twin development',
+        description: 'Full-scale plant environments with Unreal Engine 5 and BIM.',
       },
       {
-        name: 'Interactive VR Training',
-        description: 'Equipment interaction and guided training scenarios using Unreal Engine 5 and OpenXR.',
+        name: 'Interactive VR training',
+        description: 'Equipment interaction and guided training with Unreal Engine 5 and OpenXR.',
       },
     ],
   },

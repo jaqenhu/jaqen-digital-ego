@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-08T09:00:52.472Z",
+        "reason": "User confirmed retaining the existing Contact heading font and color. The two findings are its font-face declaration and heading usage."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-12-08T09:06:35.354Z",
+        "reason": "The approved visual design retains one gradient on the homepage name, and the user reported that its color stopped moving."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "设计归档/Skills 区块减字方案/skills-design.html"
+        ],
+        "createdAt": "2026-12-09T03:28:23.166Z",
+        "reason": "Agent verified in Chromium: both warnings assume white, but the archived prototype renders on dark backgrounds. Measured rose text is 9.52–10.13:1 and muted text is 8.63–9.18:1, including the expanded and dialog states."
+      }
+    ]
+  }
+}

@@ -3,6 +3,9 @@ import { profile } from '../data.js'
 import HeroBackground from './HeroBackground.jsx'
 
 const roles = [profile.role, 'Agent Developer', 'RAG & Enterprise Solution Builder']
+const TYPEWRITER_SPEED = 1.4
+const TYPE_DELAY_MS = 72 / TYPEWRITER_SPEED
+const DELETE_DELAY_MS = 42 / TYPEWRITER_SPEED
 
 export default function Hero() {
   const [typedRole, setTypedRole] = useState('')
@@ -25,7 +28,7 @@ export default function Hero() {
         characterCount += deleting ? -1 : 1
         setTypedRole(role.slice(0, characterCount))
 
-        let delay = deleting ? 42 : 72
+        let delay = deleting ? DELETE_DELAY_MS : TYPE_DELAY_MS
         if (characterCount === role.length) {
           deleting = true
           delay = 2000
@@ -37,7 +40,7 @@ export default function Hero() {
         timer = window.setTimeout(typeNextCharacter, delay)
       }
 
-      timer = window.setTimeout(typeNextCharacter, 72)
+      timer = window.setTimeout(typeNextCharacter, TYPE_DELAY_MS)
     }
 
     startTyping()
@@ -62,11 +65,9 @@ export default function Hero() {
         <div className="hero__text">
           <h1 className="hero__title"><span className="text-gradient">{profile.name}</span></h1>
           <p className="hero__role-line">
-            <span className="hero__role-static text-gradient">{profile.role}</span>
+            <span className="hero__role-static">{profile.role}</span>
             <span className="hero__role-measure" aria-hidden="true">{roles[2]}</span>
-            <span className="hero__role-typing" aria-hidden="true">
-              <span className="text-gradient">{typedRole}</span>
-            </span>
+            <span className="hero__role-typing" aria-hidden="true">{typedRole}</span>
           </p>
           <p className="hero__subtitle">
             I build AI agents, retrieval systems, and workflow automation for

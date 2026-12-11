@@ -47,7 +47,7 @@ export default function Testimonials() {
 
         <div className="testimonials__grid">
           {testimonials.map((testimonial) => (
-            <figure className="testimonial-card" key={testimonial.name}>
+            <figure className="testimonial-card warm-card" key={testimonial.name}>
               <div className="testimonial-card__top">
                 <span className="testimonial-card__perspective">
                   {testimonial.perspective}
