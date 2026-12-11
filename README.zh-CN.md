@@ -19,7 +19,7 @@
   <a href="https://jaqenhu-portfolio.vercel.app/"><img src="docs/readme-assets/vercel-entry.png" alt="国外网络入口 · Vercel" width="290"></a>
 </p>
 
-两个地址提供同一作品集，可根据网络环境选择。
+可根据网络环境选择访问入口。
 
 ## <img src="docs/readme-assets/code.png" width="26" height="26" alt="像素终端"> 项目与实践
 
@@ -43,7 +43,7 @@
 
 ## <img src="docs/readme-assets/code.png" width="26" height="26" alt="像素终端"> 关于这个网站
 
-网站集中展示个人背景、项目方案、技术能力与协作反馈。项目卡片支持展开查看实现方式和交付结果。
+网站集中展示个人背景、项目方案、技术能力与协作反馈。点击项目卡片上的 **View Case Study** 可查看实现方式和交付结果。Skills 区按能力分类展示技能及关联项目，并呈现从需求梳理到部署的交付流程。
 
 界面采用暗色视觉，结合粒子背景、打字效果、鼠标轨迹与滚动动效，适配桌面和移动设备。
 
@@ -75,7 +75,7 @@ npm run dev
 npm run build
 ```
 
-构建结果输出至 `dist/`。
+构建结果输出至 `dist/`，运行 `npm run preview` 可在本地检查生产版本。
 
 ```text
 src/
@@ -92,7 +92,7 @@ public/           图片与本地字体
 
 项目合作、技术交流与开源协作：
 
-**Gmail → [jaqenhu.work@gmail.com](mailto:jaqenhu.work@gmail.com)**<br>
+**Gmail → [jaqenhu.work@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=jaqenhu.work%40gmail.com)**<br>
 **GitHub → [@jaqenhu](https://github.com/jaqenhu)**
 
 ---

@@ -14,7 +14,7 @@ My personal portfolio features projects in AI applications, business process aut
 
 [Cloudflare Pages](https://jaqenhu-portfolio.pages.dev/) · [Vercel](https://jaqenhu-portfolio.vercel.app/)
 
-Both links open the same portfolio. Choose whichever loads best on your network.
+Choose the link that loads best on your network.
 
 ## <img src="docs/readme-assets/code.png" width="26" height="26" alt=""> Selected Projects
 
@@ -38,7 +38,7 @@ Combines building information modeling (BIM) with real-time 3D interaction to cr
 
 ## <img src="docs/readme-assets/code.png" width="26" height="26" alt=""> About the Site
 
-The portfolio covers my background, technical skills, and feedback from collaborators. Open any project card to see how the project was built and what it delivered.
+The portfolio covers my background, technical skills, and feedback from collaborators. Select **View Case Study** to see how a project was built and what it delivered. The Skills section groups related capabilities and projects, and shows my delivery process from scoping through deployment.
 
 The responsive site uses React 19 and Vite 6, with GSAP, Canvas, and CSS for its interactive effects.
 
@@ -51,7 +51,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed in your terminal. Run `npm run build` to generate the production build in `dist/`.
+Open the local URL printed in your terminal. Run `npm run build` to generate the production build in `dist/`, then `npm run preview` to check it locally.
 
 ### Windows shortcut
 
@@ -68,7 +68,7 @@ With Node.js and PM2 installed (`npm install -g pm2`), double-click `一键启�
 
 ## <img src="docs/readme-assets/coffee.png" width="26" height="26" alt=""> Contact
 
-For project inquiries, technical discussions, or open-source collaboration, reach me at [jaqenhu.work@gmail.com](mailto:jaqenhu.work@gmail.com) or on [GitHub](https://github.com/jaqenhu).
+For project inquiries, technical discussions, or open-source collaboration, email [jaqenhu.work@gmail.com via Gmail](https://mail.google.com/mail/?view=cm&fs=1&to=jaqenhu.work%40gmail.com) or reach me on [GitHub](https://github.com/jaqenhu).
 
 ---
 
