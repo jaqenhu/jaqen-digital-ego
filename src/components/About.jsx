@@ -1,5 +1,6 @@
-import { profile, stats } from '../data.js'
+import { emailComposeUrl, profile, stats } from '../data.js'
 import { useReveal } from '../hooks/useReveal.js'
+import EmailAddress from './EmailAddress.jsx'
 
 export default function About() {
   const ref = useReveal()
@@ -34,37 +35,44 @@ export default function About() {
               <span className="about__highlight text-gradient">Hi, I'm {profile.name}.</span>
             </h3>
             <p className="about__para">
-              I’m an AI application engineer focused on agents, retrieval systems,
-              and workflow automation. My projects include privately deployed AI
-              workflows, enterprise knowledge retrieval, and digital twins for VR training.
+              I build AI agents, retrieval systems, and workflow automation. My projects
+              include privately deployed AI workflows, enterprise knowledge retrieval,
+              and digital twins for VR training.
             </p>
             <p className="about__para">
-              I focus on connecting models with tools and data, evaluating
-              system behavior, and building practical applications around real
-              workflows. I’m interested in forward-deployed AI engineering roles
-              where I can develop these capabilities through close collaboration
-              with users and engineering teams.
+              I connect models to tools and data and evaluate how they behave in real
+              workflows. I’m interested in Forward Deployed AI Engineer roles where I can
+              work directly with users and engineering teams.
             </p>
 
             <ul className="about__meta">
               <li>
-                <span className="about__meta-label">EMAIL</span>
-                <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                <a
+                  className="about__meta-email"
+                  href={emailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="about__meta-label">Email</span>
+                  <span className="about__meta-email-address">
+                    <EmailAddress address={profile.email} />
+                  </span>
+                </a>
               </li>
               <li>
-                <span className="about__meta-label">PHONE</span>
+                <span className="about__meta-label">Phone</span>
                 <a href={`tel:${profile.phone.replaceAll('-', '')}`}>
                   {profile.phone}
                 </a>
               </li>
               <li>
-                <span className="about__meta-label">GITHUB</span>
+                <span className="about__meta-label">GitHub</span>
                 <a href={profile.github} target="_blank" rel="noreferrer">
                   {profile.handle}
                 </a>
               </li>
               <li>
-                <span className="about__meta-label">BASE</span>
+                <span className="about__meta-label">Location</span>
                 <span>{profile.location}</span>
               </li>
             </ul>

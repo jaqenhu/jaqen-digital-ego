@@ -92,7 +92,7 @@ public/           图片与本地字体
 
 项目合作、技术交流与开源协作：
 
-**Email → [jaqenhu@foxmail.com](mailto:jaqenhu@foxmail.com)**<br>
+**Gmail → [jaqenhu.work@gmail.com](mailto:jaqenhu.work@gmail.com)**<br>
 **GitHub → [@jaqenhu](https://github.com/jaqenhu)**
 
 ---

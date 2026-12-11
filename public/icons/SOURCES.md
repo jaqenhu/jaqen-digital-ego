@@ -1,6 +1,6 @@
 # Contact icons
 
-- `qqmail.png`: QQ Mail's app icon, obtained from Apple's lookup API for the official Tencent app (ID 473225145): https://apps.apple.com/cn/app/id473225145
+- `gmail.svg`: Gmail product icon published on the [Google Workspace Gmail page](https://workspace.google.com/products/gmail/).
 - `github.svg`: GitHub Octicons `mark-github-24`, rendered white for the dark background: https://github.com/primer/octicons/blob/main/icons/mark-github-24.svg (MIT).
 - `linkedin.svg`: local vector rendering of the LinkedIn blue `in` mark.
 

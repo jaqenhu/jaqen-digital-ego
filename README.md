@@ -68,7 +68,7 @@ With Node.js and PM2 installed (`npm install -g pm2`), double-click `一键启�
 
 ## <img src="docs/readme-assets/coffee.png" width="26" height="26" alt=""> Contact
 
-For project inquiries, technical discussions, or open-source collaboration, reach me by [email](mailto:jaqenhu@foxmail.com) or on [GitHub](https://github.com/jaqenhu).
+For project inquiries, technical discussions, or open-source collaboration, reach me at [jaqenhu.work@gmail.com](mailto:jaqenhu.work@gmail.com) or on [GitHub](https://github.com/jaqenhu).
 
 ---
 

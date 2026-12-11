@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { profile } from '../data.js'
+import { emailComposeUrl, profile } from '../data.js'
 import { useReveal } from '../hooks/useReveal.js'
+import EmailAddress from './EmailAddress.jsx'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i
 const fields = [
@@ -121,7 +122,12 @@ export default function Contact() {
             <h2 className="contact__title">
               Got an idea?
               <br />
-              <a href={`mailto:${profile.email}`} className="contact__title-link">
+              <a
+                href={emailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact__title-link"
+              >
                 Let's talk<span className="contact__arrow">→</span>
               </a>
             </h2>
@@ -192,7 +198,10 @@ export default function Contact() {
               >
                 {status === 'success' && 'Message sent successfully.'}
                 {status === 'error' && (
-                  <>Unable to send. Please try again or <a href={`mailto:${profile.email}`}>email me directly</a>.</>
+                  <>
+                    Unable to send. Please try again or{' '}
+                    <a href={emailComposeUrl} target="_blank" rel="noopener noreferrer">email me directly</a>.
+                  </>
                 )}
               </p>
             </div>
@@ -200,18 +209,26 @@ export default function Contact() {
         </div>
 
         <div className="contact__channels">
-          <a href={`mailto:${profile.email}`} className="contact__channel">
+          <a
+            href={emailComposeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact__channel"
+            aria-label={`Gmail ${profile.email}`}
+          >
             <span className="contact__channel-label contact__channel-label--strong">
               <img
                 className="contact__channel-icon"
-                src="/icons/qqmail.png"
+                src="/icons/gmail.svg"
                 alt=""
                 width="24"
                 height="24"
               />
-              EMAIL
+              GMAIL
             </span>
-            <span className="contact__channel-value">{profile.email}</span>
+            <span className="contact__channel-value">
+              <EmailAddress address={profile.email} />
+            </span>
           </a>
           <a
             href={profile.github}

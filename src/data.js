@@ -5,7 +5,7 @@ export const profile = {
   role: 'AI Application Engineer',
   tagline: 'integrating and shipping frontier technology',
   location: 'Hangzhou, China',
-  email: 'jaqenhu@foxmail.com',
+  email: 'jaqenhu.work@gmail.com',
   phone: '+86 184-5712-6326',
   github: 'https://github.com/jaqenhu',
   linkedin: 'https://linkedin.com/in/jaqen-hu',
@@ -14,6 +14,9 @@ export const profile = {
     'I believe great technical products are born where academic exploration meets engineering practice. Whether it is open-source co-creation, project collaboration or technical exchange, I am glad to take part and build together.',
   ],
 }
+
+export const emailComposeUrl =
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`
 
 export const stats = [
   { value: '6+', label: 'Years exploring tech' },

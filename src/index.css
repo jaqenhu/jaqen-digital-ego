@@ -300,9 +300,9 @@ ul {
 }
 
 .navbar__link {
-  font-size: 14.5px;
-  letter-spacing: 0.12em;
-  color: var(--text-dim);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--text);
   transition: color 0.3s var(--ease);
   position: relative;
 }
@@ -631,9 +631,12 @@ ul {
 
 /* ============ 个人经历 ============ */
 .about__grid {
+  --about-column-gap: clamp(24px, 10vw - 78px, 100px);
   display: grid;
-  grid-template-columns: 480px 1fr;
-  gap: 120px;
+  grid-template-columns:
+    minmax(190px, 1fr)
+    minmax(min(48rem, 100% - 190px - var(--about-column-gap)), 2.3fr);
+  gap: var(--about-column-gap);
   align-items: start;
 }
 
@@ -671,6 +674,8 @@ ul {
 
 .about__portrait-caption {
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
   justify-content: space-between;
   margin-top: 18px;
   font-family: var(--font-display);
@@ -695,11 +700,17 @@ ul {
 }
 
 .about__para {
-  max-width: 65ch;
-  font-size: 17px;
-  color: var(--text-dim);
-  margin-bottom: 24px;
-  text-wrap: pretty;
+  width: 100%;
+  max-width: 54rem;
+  font-size: clamp(17px, 12px + 0.45vw, 19px);
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.about__para + .about__para {
+  margin-top: 14px;
 }
 
 .about__meta {
@@ -708,24 +719,35 @@ ul {
   gap: 0;
   margin-top: 56px;
   border-top: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .about__meta li {
   display: flex;
   align-items: baseline;
-  gap: 24px;
+  gap: 12px;
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 16px;
 }
 
 .about__meta-label {
   font-family: var(--font-display);
-  font-size: 12px;
-  letter-spacing: 0.25em;
-  color: var(--text-faint);
+  color: var(--accent-soft);
   width: 72px;
   flex-shrink: 0;
+}
+
+.about__meta-email {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: inherit;
+  min-width: 0;
+}
+
+.about__meta-email-address {
+  overflow-wrap: anywhere;
 }
 
 .about__meta a {
@@ -738,7 +760,7 @@ ul {
 
 .about__stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 72px;
 }
 
@@ -746,7 +768,7 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 0 32px;
+  padding: 0 clamp(8px, 2vw - 9px, 32px);
   border-left: 1px solid var(--line);
 }
 
@@ -764,9 +786,10 @@ ul {
 }
 
 .about__stat-label {
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
   letter-spacing: 0.1em;
-  color: var(--text-faint);
+  color: var(--text);
 }
 
 /* ============ 精选项目 ============ */
@@ -1910,15 +1933,6 @@ ul {
     --gutter: 40px;
   }
 
-  .about__grid {
-    grid-template-columns: 1fr;
-    gap: 72px;
-  }
-
-  .about__portrait {
-    max-width: 480px;
-  }
-
   .skills__shell {
     grid-template-areas: 'groups' 'intro';
     grid-template-columns: 1fr;
@@ -1928,6 +1942,12 @@ ul {
 
   .skills__details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (860px < width < 1120px) {
+  .about > .container {
+    padding-inline: clamp(24px, 10vw - 72px, var(--gutter));
   }
 }
 
@@ -2131,6 +2151,19 @@ ul {
   .contact-form__footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 72px;
+  }
+
+  .about__portrait {
+    max-width: 480px;
+  }
+
+  .about__para {
+    text-wrap: pretty;
   }
 
   .contact__channels,
